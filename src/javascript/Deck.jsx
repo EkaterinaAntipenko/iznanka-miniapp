@@ -334,12 +334,13 @@ function CardBody({ item }) {
         <Photo src={item.photo_url} alt={item.name} contain className="iz-calib-card__photo" eager />
         <h2 className="iz-calib-card__name">{item.name}</h2>
       </a>
-      <p className="iz-calib-card__brand">
+      {/* div, а не p: внутри лого-рамка Photo, а это div */}
+      <div className="iz-calib-card__brand">
         <a href={paths.brand(item.brand.slug)} draggable={false}>
           {item.brand.name}
         </a>
         {item.brand.logo_url ? <Photo src={item.brand.logo_url} contain className="iz-calib-card__logo" /> : null}
-      </p>
+      </div>
     </>
   )
 }
