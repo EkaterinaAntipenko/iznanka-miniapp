@@ -1,0 +1,47 @@
+/* Статья */
+.iz-article {
+  padding: 16px var(--gutter) 0;
+
+  & > .iz-button {
+    width: 100%;
+    margin-top: 32px;
+  }
+}
+
+.iz-article__title {
+  margin-top: 8px;
+  font-size: 34px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.iz-article__subtitle {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.iz-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.iz-article__cover {
+  aspect-ratio: 4 / 3;
+  margin: 20px calc(-1 * var(--gutter)) 0;
+}
+
+.iz-article__credits {
+  margin-top: 32px;
+  font-size: 12px;
+  line-height: 1.3;
+}

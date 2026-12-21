@@ -1,0 +1,120 @@
+/* Карточка вещи */
+.iz-item {
+  padding: 16px var(--gutter) 0;
+}
+
+.iz-gallery {
+  position: relative;
+  margin: 0 calc(-1 * var(--gutter));
+}
+
+/* фото листаются вбок по одному */
+.iz-gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.iz-gallery__photo {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+}
+
+.iz-gallery__count {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12px;
+  padding: 4px 8px;
+  background: var(--paper);
+  font-size: 12px;
+}
+
+.iz-item__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.iz-item__title {
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.iz-item__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.iz-item__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.iz-item__shop {
+  width: 100%;
+  margin: 20px 0 8px;
+}
+
+/* Раскрывающиеся блоки: номер, заголовок и «+», который поворачивается у открытого */
+.iz-block {
+  border-top: 1px solid var(--ink);
+
+  &:last-child {
+    border-bottom: 1px solid var(--ink);
+  }
+}
+
+.iz-block__head {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.iz-block__number {
+  font-size: 12px;
+}
+
+.iz-block__plus {
+  font-size: 24px;
+  line-height: 1;
+  text-align: right;
+  transition: rotate 0.25s var(--ease);
+}
+
+.iz-block[open] .iz-block__plus {
+  rotate: 45deg;
+}
+
+.iz-block__body {
+  padding: 0 0 16px 40px;
+  font-size: 15px;
+  line-height: 1.4;
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

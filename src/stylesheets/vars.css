@@ -1,0 +1,17 @@
+:root {
+  /* цвета и шрифты — как на сайте (app/assets/stylesheets/application.css) */
+  --ink: #000;
+  --paper: #fff;
+  --plate: #e1e2e6;
+
+  --font-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Suisse Intl Black', 'Inter', 'Arial Black', sans-serif;
+
+  --tracking-tight: -0.07em;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --gutter: 16px;
+  --header-height: 64px;
+  /* нижнее меню; на iPhone под ним ещё полоса жестов */
+  --tabbar-height: calc(56px + env(safe-area-inset-bottom, 0px));
+}

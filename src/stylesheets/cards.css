@@ -1,0 +1,229 @@
+/* Карточки и списки: статьи, бренды, вещи, фильтры, разделы текста */
+.iz-page {
+  padding: 8px var(--gutter) 0;
+}
+
+.iz-page__title {
+  margin: 16px 0 20px;
+}
+
+.iz-page__more {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.iz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.iz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+
+.iz-more {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.iz-article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iz-article-card__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.iz-article-card__topic {
+  margin-top: 4px;
+}
+
+.iz-article-card__title {
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.iz-article-card__subtitle {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.iz-article-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Лента брендов на главной листается вбок */
+.iz-shelf {
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.iz-brand-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 62%;
+  scroll-snap-align: start;
+}
+
+.iz-brand-card__number {
+  font-size: 12px;
+}
+
+.iz-brand-card__name {
+  min-height: 2.2em;
+  font-size: 18px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.iz-brand-card__category {
+  font-size: 11px;
+}
+
+.iz-brand-card__photo {
+  aspect-ratio: 3 / 4;
+}
+
+.iz-brand-list {
+  border-top: 1px solid var(--ink);
+}
+
+.iz-brand-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 44px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.iz-brand-row__number {
+  font-size: 12px;
+}
+
+.iz-brand-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.iz-brand-row__name {
+  font-size: 18px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.iz-brand-row__meta {
+  font-size: 12px;
+}
+
+.iz-brand-row__logo {
+  width: 44px;
+  height: 44px;
+}
+
+.iz-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iz-item-card__photo {
+  aspect-ratio: 1;
+}
+
+.iz-item-card__name {
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+/* Фильтры — кнопки в рамке, листаются вбок, как на мобильной версии сайта */
+.iz-chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--gutter)) 24px;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.iz-chip {
+  flex: none;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &.is-active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* Разделы статьи и «О бренде» */
+.iz-section {
+  margin-top: 28px;
+}
+
+.iz-section__title {
+  margin-bottom: 12px;
+  font-size: 24px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.iz-section__text {
+  font-size: 17px;
+  line-height: 1.4;
+
+  & + & {
+    margin-top: 14px;
+  }
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.iz-section__figure {
+  margin-top: 20px;
+
+  & img {
+    width: 100%;
+  }
+
+  & figcaption {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+}

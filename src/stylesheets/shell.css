@@ -1,0 +1,151 @@
+/* Каркас: шапка с логотипом сверху, нижнее меню разделов, подвал */
+.iz-app {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: var(--tabbar-height);
+}
+
+.iz-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--header-height);
+  background: var(--paper);
+}
+
+.iz-header__logo {
+  display: block;
+}
+
+.iz-main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Логотип — как на сайте (app/assets/stylesheets/header.css) */
+.iz-logo {
+  position: relative;
+  display: block;
+  width: 96px;
+  aspect-ratio: 139 / 66.229;
+
+  & > img,
+  & .iz-logo__texture {
+    position: absolute;
+    max-width: none;
+  }
+}
+
+.iz-logo__plate {
+  left: -1.058%;
+  top: 0;
+  width: 101.059%;
+  height: 102.222%;
+}
+
+.iz-logo__quote {
+  width: 21.028%;
+  height: 55.383%;
+}
+
+.iz-logo__quote--left {
+  left: 25.723%;
+  top: 35.294%;
+  transform: scaleY(-1);
+}
+
+.iz-logo__quote--right {
+  left: 53.248%;
+  top: 10.426%;
+  transform: rotate(180deg) scaleY(-1);
+}
+
+.iz-logo__texture {
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url('../images/logo-mask.svg') no-repeat 0 0 / 100% 100%;
+  mask: url('../images/logo-mask.svg') no-repeat 0 0 / 100% 100%;
+
+  & img {
+    position: absolute;
+    left: -0.05%;
+    top: 0;
+    width: 100.1%;
+    height: 141.98%;
+    max-width: none;
+  }
+}
+
+/* Нижнее меню: четыре раздела, текущий подчёркнут, как пункт шапки на сайте */
+.iz-tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--tabbar-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.iz-tabbar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-transform: uppercase;
+
+  &.is-active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.iz-footer {
+  max-width: 640px;
+  margin: 64px auto 0;
+  padding: 24px var(--gutter) 24px;
+  border-top: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.iz-footer__slogan {
+  max-width: 11em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 0.904;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.iz-footer__site {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.iz-footer__wordmark {
+  margin-top: 40px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19vw;
+  line-height: 0.74;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .iz-footer__wordmark {
+    font-size: 122px;
+  }
+}

@@ -1,0 +1,165 @@
+/* Калибровка: колода, как в Tinder, и сердечки по бокам — как на мобильной версии сайта.
+   Колода чуть выше середины: свободное место — четверть сверху, три четверти снизу */
+.iz-calib {
+  --deck-width: min(78vw, 340px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height) - var(--tabbar-height));
+  min-height: calc(100svh - var(--header-height) - var(--tabbar-height));
+  overflow-x: hidden;
+  overflow-x: clip;
+
+  &::before,
+  &::after {
+    content: '';
+    min-height: 12px;
+  }
+
+  &::before {
+    flex: 1;
+  }
+
+  &::after {
+    flex: 3;
+  }
+}
+
+.iz-calib__deck {
+  position: relative;
+  display: grid;
+  justify-content: center;
+}
+
+.iz-calib__hint {
+  margin: 20px auto 0;
+  max-width: var(--deck-width);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Все карточки в одной клетке: под верхней — следующая, чуть меньше, остальные скрыты.
+   Место в колоде — через transform, а перетаскивание — через translate и rotate,
+   поэтому плавный переход между местами не мешает карточке ехать за пальцем */
+.iz-calib-card {
+  grid-area: 1 / 1;
+  align-self: start;
+  z-index: calc(20 - var(--depth, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: var(--deck-width);
+  padding: 12px 12px 8px;
+  background: var(--paper);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+  opacity: clamp(0, 2 - var(--depth, 0), 1);
+  transform: scale(calc(1 - min(var(--depth, 0), 1) * 0.06));
+  transform-origin: 50% 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.25s var(--ease), transform 0.35s var(--ease), opacity 0.35s var(--ease),
+    box-shadow 0.25s var(--ease);
+
+  &.is-dragging,
+  &.is-leaving {
+    z-index: 30;
+  }
+
+  &.is-dragging {
+    scale: 1.03;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.16);
+  }
+
+  &.is-leaving {
+    pointer-events: none;
+  }
+}
+
+.iz-calib-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iz-calib-card__photo {
+  aspect-ratio: 427 / 312;
+}
+
+/* название — ровно в две строки, чтобы все карточки колоды были одной высоты */
+.iz-calib-card__name {
+  display: -webkit-box;
+  height: calc(2 * 1.115em);
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.115;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.iz-calib-card__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 12px;
+  line-height: 1.0625;
+}
+
+.iz-calib-card__logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+/* Сердечки — по бокам от колоды, без подложки, поверх карточки.
+   Появляются, пока карточку держат; выбранное увеличивается */
+.iz-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc((100% - var(--deck-width)) / 2);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+.iz-zone--dislike {
+  left: 0;
+  translate: -50% 0;
+}
+
+.iz-zone--like {
+  right: 0;
+  translate: 50% 0;
+}
+
+.iz-calib.is-choosing .iz-zone {
+  translate: 0 0;
+  opacity: 0.55;
+
+  &.is-active {
+    opacity: 1;
+  }
+}
+
+/* белый ореол — сердечко видно и поверх тёмного фото */
+.iz-zone__icon {
+  width: 26px;
+  height: auto;
+  filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 1px var(--paper));
+  transition: scale 0.25s var(--ease);
+}
+
+.iz-zone.is-active .iz-zone__icon {
+  scale: 1.4;
+}

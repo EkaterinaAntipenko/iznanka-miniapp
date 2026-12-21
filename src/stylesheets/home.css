@@ -1,0 +1,62 @@
+/* Главная */
+.iz-home {
+  padding: 8px var(--gutter) 0;
+}
+
+.iz-home__lead {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* «ИЗНАНКА» во всю ширину, как на обложке сайта. Если шрифт шире задуманного,
+   буквы обрезаются по краю, а не растягивают страницу вбок */
+.iz-home__wordmark {
+  margin: 24px calc(-1 * var(--gutter)) 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19vw;
+  line-height: 0.74;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.iz-home__section {
+  margin-top: 56px;
+}
+
+.iz-home__title {
+  margin-bottom: 20px;
+}
+
+/* Приглашение в калибровку — чёрная плашка */
+.iz-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 56px calc(-1 * var(--gutter)) 0;
+  padding: 28px var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.iz-teaser__title {
+  font-size: 48px;
+}
+
+.iz-teaser__text {
+  font-size: 15px;
+}
+
+.iz-teaser__go {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .iz-home__wordmark {
+    font-size: 122px;
+  }
+}

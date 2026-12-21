@@ -1,0 +1,62 @@
+/* Бренд */
+.iz-brand {
+  padding: 16px var(--gutter) 0;
+}
+
+.iz-brand__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.iz-brand__name {
+  font-size: 44px;
+  overflow-wrap: anywhere;
+}
+
+.iz-brand__logo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.iz-brand__cover {
+  aspect-ratio: 4 / 5;
+  margin: 20px calc(-1 * var(--gutter)) 0;
+}
+
+.iz-facts {
+  margin-top: 20px;
+  border-top: 1px solid var(--ink);
+}
+
+.iz-facts__row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+
+  & dt {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+}
+
+.iz-brand__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.iz-brand__section {
+  margin-top: 48px;
+}
+
+.iz-brand__title {
+  margin-bottom: 20px;
+  font-size: 44px;
+}

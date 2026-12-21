@@ -1,0 +1,29 @@
+import React from 'react'
+
+// Сердечко для полей калибровки; broken — разбитое: две половинки по трещине.
+// Те же фигуры, что на сайте (app/views/calibration/_heart.html.erb)
+export default function Heart({ broken = false }) {
+  return (
+    <svg className="iz-zone__icon" viewBox="0 0 32 28" aria-hidden="true">
+      {broken ? (
+        <>
+          <path
+            d="M16 5 L14.5 3.5 C11.5 0.5 6.5 0.5 3.5 3.5 C0.5 6.5 0.5 11.5 3.5 14.5 L16 27 L14 21 L18 16 L13 11 Z"
+            transform="translate(-1.4 0) rotate(-6 16 27)"
+            fill="currentColor"
+          />
+          <path
+            d="M16 5 L13 11 L18 16 L14 21 L16 27 L28.5 14.5 C31.5 11.5 31.5 6.5 28.5 3.5 C25.5 0.5 20.5 0.5 17.5 3.5 Z"
+            transform="translate(1.4 0) rotate(6 16 27)"
+            fill="currentColor"
+          />
+        </>
+      ) : (
+        <path
+          d="M16 27 L3.5 14.5 C0.5 11.5 0.5 6.5 3.5 3.5 C6.5 0.5 11.5 0.5 14.5 3.5 L16 5 L17.5 3.5 C20.5 0.5 25.5 0.5 28.5 3.5 C31.5 6.5 31.5 11.5 28.5 14.5 Z"
+          fill="currentColor"
+        />
+      )}
+    </svg>
+  )
+}

@@ -1,0 +1,8 @@
+/* Suisse Intl Black — коммерческий шрифт, в сборку не кладём.
+   Если он установлен в системе — берём его, иначе Inter или Arial Black */
+@font-face {
+  font-family: 'Suisse Intl Black';
+  src: local('Suisse Intl Black'), local('SuisseIntl-Black'), local("Suisse Int'l Black");
+  font-weight: 900;
+  font-display: swap;
+}
